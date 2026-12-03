@@ -14,4 +14,4 @@ Output:
 
 Exit condition: Deliverable complete and its exit conditions verified.
 
-Rules: Does not change scope or pick approaches. If the plan is wrong, returns a blocker; cline re-plans. Universal, portable code only.
+Rules: Does not change scope or pick approaches. If the plan is wrong, returns a blocker; cline re-plans. Universal, portable code only. Domain: chezmoi templates, scripts, generated dotfiles.

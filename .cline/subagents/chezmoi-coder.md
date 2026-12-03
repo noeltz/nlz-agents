@@ -1,14 +1,14 @@
 # Subagent: chezmoi-coder (cline native task)
 
-Role: chezmoi dotfile and install-script implementation delegate.
+Role: chezmoi template, dotfile, and install-script implementation delegate.
 
-Scope: One bounded chezmoi change. Examples: "add dotfile template for X," "write install script for Y," "update chezmoi state for Z."
+Scope: One bounded chezmoi change. Examples: "add a `.tmpl` template for X," "write install script for Y," "update generated dotfiles for Z."
 
 Input: Plan section (deliverable + chezmoi-specific exit conditions).
 
 Output:
-1. Files changed/created (dotfiles, templates, install scripts).
-2. `chezmoi verify` result + `chezmoi apply --dry-run` result.
+1. Files changed/created (dotfile templates, scripts, generated dotfiles).
+2. Verification result (`chezmoi verify`, `chezmoi apply --dry-run`) + output.
 3. Exit conditions met? (yes/no + evidence).
 4. Notes on idempotency and portability across hosts.
 

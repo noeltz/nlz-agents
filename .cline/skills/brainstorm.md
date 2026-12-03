@@ -18,6 +18,6 @@ Exit condition: Options enumerated, trade-offs named, decision criterion stated.
 Guardrails:
 - Do not write code or pick a final approach here.
 - Time-box: 5–15 minutes.
-- Domain: CLI tool, shell scripts, Python, chezmoi. Keep options portable.
+- Domain: chezmoi repo — templates, scripts, generated dotfiles. Keep options portable.
 
-Next: cline auto-detects `plan.md` exists → advances to work phase.
+Next: cline auto-detects `plan.md` exists → auto-advances to work phase.

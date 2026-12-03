@@ -20,4 +20,4 @@ Guardrails:
 - Do not start new work here; remaining work is a new loop.
 - Review is a gate, not a rubber stamp.
 
-Next: cline appends to compound, marks loop closed, seeds next brainstorm or idles.
+Next: cline appends to compound, marks loop closed, auto-advances to next brainstorm or idles.

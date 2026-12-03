@@ -23,7 +23,7 @@ Exit condition: Plan has goal, scope, deliverables, exit conditions, rollback. A
 
 Guardrails:
 - Small enough to finish in one loop; split big work into multiple loops.
-- Exit conditions must be observable.
+- Exit conditions must be observable (generic — adapt to the deliverable).
 - No cline-specific assumptions; keep portable.
 
-Next: cline auto-detects plan exists → advances to work phase.
+Next: cline auto-detects plan exists → auto-advances to work phase.

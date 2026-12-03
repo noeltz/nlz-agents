@@ -20,7 +20,7 @@ Exit condition: All deliverables complete, all exit conditions verified with evi
 
 Guardrails:
 - Do not revisit scope or pick a new approach here — go back to plan if needed.
-- Run actual verification (tests, shellcheck, chezmoi verify).
+- Run actual verification against each deliverable's exit conditions (generic — adapt to the deliverable).
 - Keep changes minimal and scoped to deliverables.
 
-Next: cline auto-detects work-log + verified deliverables → advances to review phase.
+Next: cline auto-detects work-log + verified deliverables → auto-advances to review phase.
