@@ -4,6 +4,8 @@ Purpose: Audit work against the plan, reflect, close the loop.
 
 When cline auto-detects: `work-log.md` exists, deliverables verified, no `review.md`.
 
+Auto-trigger: `reviewer` subagent to independently audit each exit condition against the plan.
+
 Input: `work-log.md` + `plan.md`.
 
 Output: `.cline/loops/current/review.md` containing:

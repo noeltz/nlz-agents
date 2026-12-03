@@ -4,6 +4,8 @@ Purpose: Pick one path, define scope, write an explicit contract with exit condi
 
 When cline auto-detects: `.cline/loops/current/plan.md` exists but no verified deliverables.
 
+Auto-trigger: `researcher` subagent if research/comparison is needed before finalizing the plan.
+
 Input: Brainstorm note.
 
 Output: `.cline/loops/current/plan.md` containing:

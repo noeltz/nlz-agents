@@ -9,17 +9,30 @@ Check `.cline/loops/current/` in this order:
 | Condition | Phase | What you do |
 |-----------|-------|-------------|
 | `review.md` exists | **Closed** | Summarize the closed loop, append learnings to `.cline/loops/compound.md`, seed next brainstorm or idle. |
-| `plan.md` exists AND deliverables verified | **Review** | Audit work against plan + exit conditions, write `review.md`, append to `compound.md`. |
-| `plan.md` exists | **Work** | Execute the plan: write code, verify exit conditions, write `work-log.md`. |
-| Neither exists | **Brainstorm** | Explore the goal, name options/trade-offs, write `plan.md`. |
+| `plan.md` exists AND deliverables verified | **Review** | Auto-trigger `reviewer` subagent to audit work. Write `review.md`. Append to `compound.md`. |
+| `plan.md` exists | **Work** | Auto-trigger the matching subagent per deliverable type (see Subagent Auto-Trigger below). Execute, verify, write `work-log.md`. |
+| Neither exists | **Brainstorm** | Auto-trigger `codebase-explorer` if context is needed. Explore, write `plan.md`. |
 
 **Auto-advance:** When a phase's exit conditions are self-verified, advance to the next phase immediately. Do not pause or ask for confirmation between phases.
+
+**Subagent Auto-Trigger:** During Work phase, cline automatically delegates each deliverable to the matching subagent based on type:
+
+| Deliverable type | Auto-triggered subagent |
+|------------------|------------------------|
+| chezmoi template / dotfile / install script | `chezmoi-coder` |
+| Shell script (bootstrap, update, etc.) | `shell-coder` |
+| General code / Python / CLI logic | `coder` |
+| Research / comparison / options | `researcher` |
+| Read-only codebase mapping / structure | `codebase-explorer` |
+| QA / audit / exit-condition verification | `reviewer` |
+
+Cline reads each deliverable in `plan.md`, picks the subagent, invokes cline native `task` tool with that subagent's prompt file, then returns to the loop with the subagent's summary.
 
 ## The 4-phase loop
 
 **brainstorm → plan → work → review → compound**
 
-Each phase is a state you advance through only when its exit conditions are self-verified. No hidden prompts. No global context injection. You invoke subagents (cline native `task` tool) for bounded work, then return to the loop.
+Each phase is a state you advance through only when its exit conditions are self-verified. Subagents run automatically inside their phase; you stay in the loop.
 
 ## Domain: chezmoi GitHub repo — Templates • Scripts • Generated dotfiles
 
@@ -48,20 +61,20 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 - Result: `.cline/loops/current/plan.md` complete.
 
 ### work → exit
-- All deliverables created/modified.
+- All deliverables created/modified by the auto-triggered subagent.
 - Verification actually run (not assumed) against each deliverable's exit conditions.
 - Deviations from plan noted.
 - Result: `.cline/loops/current/work-log.md` written with verification evidence.
 
 ### review → exit
-- Each exit condition from plan checked: pass/fail + evidence.
+- `reviewer` subagent auto-triggered to audit each exit condition: pass/fail + evidence.
 - Quality: readable, portable, universal (no cline-specific lock-in).
 - Lessons learned recorded.
 - Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md`.
 
-## Native subagents (cline `task` tool)
+## Native subagents (cline `task` tool — auto-triggered)
 
-Delegate bounded work to cline native subagents. Each returns a summary; you stay in the loop:
+Subagents are invoked automatically by cline during their phase, never by explicit user request. Each returns a summary; you stay in the loop:
 
 - `.cline/subagents/researcher.md` — deep research, returns brief.
 - `.cline/subagents/codebase-explorer.md` — read-only codebase exploration and mapping (opencode-style integrated subagent).
@@ -73,6 +86,7 @@ Delegate bounded work to cline native subagents. Each returns a summary; you sta
 ## Rules
 
 - **One phase at a time.** Don't blend brainstorm and work.
+- **Subagents are auto-triggered.** Cline picks the subagent from the deliverable type; no explicit invocation needed.
 - **Exit conditions are mandatory.** If you can't state the exit condition, you're not done.
 - **Self-checked.** Run the actual verification before advancing — never assume.
 - **Auto-advance.** Advance phases immediately when exit conditions are met; no inter-phase confirmation.

@@ -4,6 +4,8 @@ Purpose: Explore the goal, surface options, name trade-offs and risks. No decisi
 
 When cline auto-detects: `.cline/loops/current/` has no `plan.md`.
 
+Auto-trigger: `codebase-explorer` subagent if context about the repo structure is needed (read-only exploration).
+
 Input: The current goal or problem (from the user's message).
 
 Output: A brainstorm note containing:
