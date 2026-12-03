@@ -2,7 +2,7 @@
 
 Purpose: Execute the plan: write code, run tests, verify against exit conditions.
 
-When cline auto-detects: `plan.md` exists, deliverables not yet verified.
+When cline auto-detects: `plan-ready.md` exists, deliverables not yet verified.
 
 Auto-trigger: Cline reads each deliverable in `plan.md` and auto-invokes the matching subagent:
 - chezmoi template/dotfile/script → `chezmoi-coder`
@@ -10,7 +10,7 @@ Auto-trigger: Cline reads each deliverable in `plan.md` and auto-invokes the mat
 - General code/Python/CLI → `coder`
 Each agent runs via cline `spawn_agent` tool and returns a summary.
 
-Input: `plan.md`.
+Input: `plan-ready.md` + `plan.md`.
 
 Output: Completed deliverables + `.cline/loops/current/work-log.md` containing:
 1. **What was done** — files changed/created, commands run.
@@ -29,4 +29,4 @@ Guardrails:
 - Run actual verification against each deliverable's exit conditions (generic — adapt to the deliverable).
 - Keep changes minimal and scoped to deliverables.
 
-Next: cline auto-detects work-log + verified deliverables → auto-advances to review phase.
+Next: cline auto-detects `work-log.md` exists → auto-advances to review phase.

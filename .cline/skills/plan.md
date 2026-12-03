@@ -2,7 +2,7 @@
 
 Purpose: Pick one path, define scope, write an explicit contract with exit conditions.
 
-When cline auto-detects: `.cline/loops/current/plan.md` exists but no verified deliverables.
+When cline auto-detects: `.cline/loops/current/plan.md` exists but no `plan-ready.md`.
 
 Auto-trigger: `researcher` subagent if research/comparison is needed before finalizing the plan.
 
@@ -19,13 +19,13 @@ Output: `.cline/loops/current/plan.md` containing:
    - chezmoi: `chezmoi verify` clean, applies without conflict.
    - CLI: `--help` works, exit codes correct.
 6. **Rollback** — git branch / revert steps.
-7. **Subagent delegation** — which native subagent owns which deliverable.
+7. **Planning-complete signal** — Write `.cline/loops/current/plan-ready.md` when exit conditions are met. This is the distinct signal that planning is finished and implementation can begin.
 
-Exit condition: Plan has goal, scope, deliverables, exit conditions, rollback. Any agent could execute it without asking more questions.
+Exit condition: Plan has goal, scope, deliverables, exit conditions, rollback, AND `plan-ready.md` written. Any agent could execute it without asking more questions.
 
 Guardrails:
 - Small enough to finish in one loop; split big work into multiple loops.
 - Exit conditions must be observable (generic — adapt to the deliverable).
 - No cline-specific assumptions; keep portable.
 
-Next: cline auto-detects plan exists → auto-advances to work phase.
+Next: cline auto-detects `plan-ready.md` exists → auto-advances to work phase.

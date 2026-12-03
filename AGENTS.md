@@ -8,12 +8,14 @@ Check `.cline/loops/current/` in this order:
 
 | Condition | Phase | What you do |
 |-----------|-------|-------------|
-| `review.md` exists | **Closed** | Summarize the closed loop, append learnings to `.cline/loops/compound.md`, seed next brainstorm or idle. |
-| `plan.md` exists AND deliverables verified | **Review** | Auto-trigger `reviewer` subagent to audit work. Write `review.md`. Append to `compound.md`. |
-| `plan.md` exists | **Work** | Auto-trigger the matching subagent per deliverable type (see Subagent Auto-Trigger below). Execute, verify, write `work-log.md`. |
+| `review.md` exists | **Closed** | Archive loop state to `.cline/loops/compound.md`, clear `.cline/loops/current/` (delete plan.md, plan-ready.md, work-log.md, review.md), seed next brainstorm. |
+| `plan-ready.md` exists | **Work** | Auto-trigger the matching agent per deliverable type. Execute, verify, write `work-log.md`. |
+| `plan.md` exists (no `plan-ready.md`) | **Plan** | Finalize plan. When exit conditions met, write `plan-ready.md` to signal planning is complete. |
 | Neither exists | **Brainstorm** | Auto-trigger `codebase-explorer` if context is needed. Explore, write `plan.md`. |
 
 **Auto-advance:** When a phase's exit conditions are self-verified, advance to the next phase immediately. Do not pause or ask for confirmation between phases.
+
+**State hygiene:** When a loop closes (review written), cline clears `.cline/loops/current/` so the next session starts clean — no stale `plan.md` or `review.md` can misroute a new session.
 
 **Subagent Auto-Trigger:** During Work phase, cline automatically delegates each deliverable to the matching subagent based on type:
 
@@ -49,7 +51,7 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 - 2–4 options enumerated (include "minimal / do nothing").
 - Trade-offs named per option (cost, speed, risk, portability, chezmoi compatibility).
 - Decision criterion stated.
-- Result: `.cline/loops/current/plan.md` written.
+- Result: `.cline/loops/current/plan.md` written (no `plan-ready.md` yet — planning not complete).
 
 ### plan → exit
 - Chosen approach + why (cites decision criterion).
@@ -58,20 +60,22 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 - Deliverables: concrete, verifiable (template files, scripts, generated dotfiles, chezmoi state).
 - Exit conditions per deliverable (observable, e.g. tests pass, chezmoi state verifies, scripts run without error).
 - Rollback plan (git branch, revert steps).
-- Result: `.cline/loops/current/plan.md` complete.
+- **Planning-complete signal:** Write `.cline/loops/current/plan-ready.md` — this is the distinct signal that planning is finished and implementation can begin. Without this file, cline stays in Plan phase.
+- Result: `.cline/loops/current/plan.md` complete + `plan-ready.md` written.
 
 ### work → exit
-- All deliverables created/modified by the auto-triggered subagent.
+- All deliverables created/modified by the auto-triggered agent.
 - Verification actually run (not assumed) against each deliverable's exit conditions.
 - Deviations from plan noted.
 - Result: `.cline/loops/current/work-log.md` written with verification evidence.
 
 ### review → exit
-- `reviewer` subagent auto-triggered to audit each exit condition: pass/fail + evidence.
+- `reviewer` agent auto-triggered to audit each exit condition: pass/fail + evidence.
 - Quality: readable, portable, universal (no cline-specific lock-in).
 - Lessons learned recorded.
 - **Memory bank auto-update:** `compound.md` entry feeds into `.cline/memory/` files (project.md, architecture.md, decisions.md, session.md).
-- Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md` + memory bank updated.
+- **Loop close:** Write `.cline/loops/current/review.md`, append entry to `.cline/loops/compound.md`, then clear `.cline/loops/current/` (delete plan.md, plan-ready.md, work-log.md, review.md) so the next session starts clean.
+- Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md` + memory bank updated + current/ cleared.
 
 ## Native subagents (cline `spawn_agent` — auto-triggered)
 
@@ -136,7 +140,7 @@ AGENTS.md              # this file — self-routing constitution
     session.md         # session focus, next steps, open questions
   loops/
     compound.md        # cross-session memory (hidden) — feeds into memory bank
-    current/           # active loop state (hidden): plan.md, work-log.md, review.md
+    current/           # active loop state (hidden): plan.md, plan-ready.md, work-log.md, review.md (cleared on loop close)
 ```
 
 ---

@@ -15,11 +15,11 @@ Output: A brainstorm note containing:
 4. **Risks / unknowns** — what could go wrong, what is not yet known.
 5. **Decision frame** — the criterion used to pick (e.g. "simplest universal option that passes review").
 
-Exit condition: Options enumerated, trade-offs named, decision criterion stated. Write `.cline/loops/current/plan.md` to advance.
+Exit condition: Options enumerated, trade-offs named, decision criterion stated. Write `.cline/loops/current/plan.md` (no `plan-ready.md` yet — planning not complete).
 
 Guardrails:
 - Do not write code or pick a final approach here.
 - Time-box: 5–15 minutes.
 - Domain: chezmoi repo — templates, scripts, generated dotfiles. Keep options portable.
 
-Next: cline auto-detects `plan.md` exists → auto-advances to work phase.
+Next: cline auto-detects `plan.md` exists without `plan-ready.md` → stays in Plan phase.
