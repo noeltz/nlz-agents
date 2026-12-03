@@ -1,4 +1,4 @@
-# Subagent: chezmoi-coder (cline native task)
+# Subagent: chezmoi-coder (cline `spawn_agent`)
 
 Role: chezmoi template, dotfile, and install-script implementation delegate.
 
@@ -14,4 +14,4 @@ Output:
 
 Exit condition: chezmoi state applies cleanly, `chezmoi verify` passes, dotfiles are idempotent.
 
-Rules: Does not change chezmoi source directory structure outside the scoped deliverable. Universal dotfiles only — no host-specific hardcoding.
+Rules: Does not change chezmoi source directory structure outside the scoped deliverable. Universal dotfiles only — no host-specific hardcoding. Invoked via cline `spawn_agent` tool.

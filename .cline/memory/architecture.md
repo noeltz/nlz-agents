@@ -4,7 +4,7 @@
 
 ## Architecture Decisions
 
-- **Pattern Used:** <e.g., self-routing 4-phase loop, native cline subagents, hidden state>
+- **Pattern Used:** <e.g., self-routing 4-phase loop, native cline agents via spawn_agent, hidden state>
 - **Key Components:** <list main components>
 - **Dependencies:** <e.g., chezmoi, shellcheck, pytest>
 
@@ -13,7 +13,7 @@
 ```
 .cline/
   skills/          # phase guidance (brainstorm/plan/work/review)
-  subagents/       # native cline task prompts (auto-triggered)
+  agents/          # native cline agent prompts (auto-triggered via spawn_agent)
   memory/          # project memory bank (auto-updated)
     project.md
     architecture.md

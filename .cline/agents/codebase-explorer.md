@@ -1,4 +1,4 @@
-# Subagent: codebase-explorer (cline native task, read-only)
+# Subagent: codebase-explorer (cline `spawn_agent`, read-only)
 
 Role: Read-only codebase exploration and mapping. Similar to opencode's integrated subagent — it discovers structure, patterns, and conventions without modifying anything.
 
@@ -20,3 +20,4 @@ Rules:
 - **Read-only.** Does not create, modify, or delete any file.
 - Does not write code or run the loop. Returns a report; cline decides whether to plan.
 - Universal — works across any agent that can read files.
+- Invoked via cline `spawn_agent` tool.

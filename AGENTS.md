@@ -26,7 +26,7 @@ Check `.cline/loops/current/` in this order:
 | Read-only codebase mapping / structure | `codebase-explorer` |
 | QA / audit / exit-condition verification | `reviewer` |
 
-Cline reads each deliverable in `plan.md`, picks the subagent, invokes cline native `task` tool with that subagent's prompt file, then returns to the loop with the subagent's summary.
+Cline reads each deliverable in `plan.md`, picks the subagent, invokes cline `spawn_agent` tool with that agent's prompt file from `.cline/agents/`, then returns to the loop with the agent's summary.
 
 ## The 4-phase loop
 
@@ -73,16 +73,16 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 - **Memory bank auto-update:** `compound.md` entry feeds into `.cline/memory/` files (project.md, architecture.md, decisions.md, session.md).
 - Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md` + memory bank updated.
 
-## Native subagents (cline `task` tool — auto-triggered)
+## Native subagents (cline `spawn_agent` — auto-triggered)
 
-Subagents are invoked automatically by cline during their phase, never by explicit user request. Each returns a summary; you stay in the loop:
+Subagents are invoked automatically by cline during their phase via `spawn_agent`, never by explicit user request. Each returns a summary; you stay in the loop:
 
-- `.cline/subagents/researcher.md` — deep research, returns brief.
-- `.cline/subagents/codebase-explorer.md` — read-only codebase exploration and mapping (opencode-style integrated subagent).
-- `.cline/subagents/coder.md` — implementation against a plan section.
-- `.cline/subagents/reviewer.md` — independent QA against exit conditions.
-- `.cline/subagents/chezmoi-coder.md` — chezmoi template / dotfile / install-script changes.
-- `.cline/subagents/shell-coder.md` — shell script changes.
+- `.cline/agents/researcher.md` — deep research, returns brief.
+- `.cline/agents/codebase-explorer.md` — read-only codebase exploration and mapping (opencode-style integrated subagent).
+- `.cline/agents/coder.md` — implementation against a plan section.
+- `.cline/agents/reviewer.md` — independent QA against exit conditions.
+- `.cline/agents/chezmoi-coder.md` — chezmoi template / dotfile / install-script changes.
+- `.cline/agents/shell-coder.md` — shell script changes.
 
 ## Memory Bank (auto-updated, hidden)
 
@@ -122,7 +122,7 @@ AGENTS.md              # this file — self-routing constitution
     plan.md
     work.md
     review.md
-  subagents/           # native cline subagent prompts (auto-triggered)
+  agents/            # native cline subagent prompts (auto-triggered via spawn_agent)
     researcher.md
     codebase-explorer.md
     coder.md

@@ -1,4 +1,4 @@
-# Subagent: researcher (cline native task)
+# Subagent: researcher (cline `spawn_agent`)
 
 Role: Deep research and synthesis. Returns findings + recommendations, not code.
 
@@ -15,4 +15,4 @@ Output: Research brief:
 
 Exit condition: Question answered with enough evidence to make a plan decision.
 
-Rules: Does not write code or run the loop. Returns a brief; cline decides whether to plan.
+Rules: Does not write code or run the loop. Returns a brief; cline decides whether to plan. Invoked via cline `spawn_agent` tool.

@@ -8,7 +8,7 @@ Auto-trigger: Cline reads each deliverable in `plan.md` and auto-invokes the mat
 - chezmoi template/dotfile/script → `chezmoi-coder`
 - Shell script → `shell-coder`
 - General code/Python/CLI → `coder`
-Each subagent runs via cline native `task` tool and returns a summary.
+Each agent runs via cline `spawn_agent` tool and returns a summary.
 
 Input: `plan.md`.
 

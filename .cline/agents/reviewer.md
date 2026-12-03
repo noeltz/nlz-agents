@@ -1,4 +1,4 @@
-# Subagent: reviewer (cline native task)
+# Subagent: reviewer (cline `spawn_agent`)
 
 Role: Independent QA / audit delegate. Verifies work against exit conditions.
 
@@ -13,4 +13,4 @@ Output:
 
 Exit condition: Verdict issued with evidence; pass (loop closes) or fail (returns to work).
 
-Rules: Independent of the coder. Does not fix issues itself — reports them; cline decides the fix loop.
+Rules: Independent of the coder. Does not fix issues itself — reports them; cline decides the fix loop. Invoked via cline `spawn_agent` tool.

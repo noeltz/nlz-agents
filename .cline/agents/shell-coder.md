@@ -1,4 +1,4 @@
-# Subagent: shell-coder (cline native task)
+# Subagent: shell-coder (cline `spawn_agent`)
 
 Role: Shell script implementation delegate for chezmoi repo scripts.
 
@@ -14,4 +14,4 @@ Output:
 
 Exit condition: Verification passes, executable bit set, script runs without error, portable shebang.
 
-Rules: Does not rewrite unrelated scripts. POSIX-friendly where possible; document bash-isms.
+Rules: Does not rewrite unrelated scripts. POSIX-friendly where possible; document bash-isms. Invoked via cline `spawn_agent` tool.

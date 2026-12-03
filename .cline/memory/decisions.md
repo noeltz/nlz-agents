@@ -52,13 +52,13 @@ Decisions are recorded in ADR-style format:
 
 **Consequences:** + Clean repo, no clutter. - Loop state not directly visible with `git status` at root (must look in `.cline/`).
 
-### 2026-12-03 — Auto-trigger subagents by deliverable type
+### 2026-12-03 — Auto-trigger agents by deliverable type
 
 **Status:** Accepted
 
-**Context:** User wants subagents and skills triggered automatically without explicit calling.
+**Context:** User wants agents and skills triggered automatically without explicit calling.
 
-**Decision:** Cline reads each deliverable in `plan.md`, matches it to a subagent type (chezmoi-coder, shell-coder, coder, reviewer, researcher, codebase-explorer), and invokes it via cline native `task` tool.
+**Decision:** Cline reads each deliverable in `plan.md`, matches it to an agent type (chezmoi-coder, shell-coder, coder, reviewer, researcher, codebase-explorer), and invokes it via cline `spawn_agent` tool.
 
 **Rationale:** Removes friction — user never needs to `@` a subagent or skill. The framework self-drives.
 
