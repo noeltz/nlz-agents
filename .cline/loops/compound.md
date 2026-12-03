@@ -16,4 +16,4 @@ Format:
 
 ## How compounding works
 
-Each loop appends here. The next session starts by reading the last 3–5 entries so context compounds instead of resetting. This replaces "global context injection" with a lightweight, explicit log you control.
+Each closed loop appends here. The next session starts by reading the last 3–5 entries so context compounds instead of resetting. This replaces global context injection with a lightweight, explicit log you control. Hidden in `.cline/` — no repo clutter.

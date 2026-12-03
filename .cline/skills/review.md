@@ -1,0 +1,23 @@
+# Skill: review — Phase 4 (audit + close)
+
+Purpose: Audit work against the plan, reflect, close the loop.
+
+When cline auto-detects: `work-log.md` exists, deliverables verified, no `review.md`.
+
+Input: `work-log.md` + `plan.md`.
+
+Output: `.cline/loops/current/review.md` containing:
+1. **Verification** — each exit condition: pass/fail + evidence.
+2. **Quality check** — readable, portable, universal (no cline lock-in).
+3. **Lessons learned** — what went well, what to avoid.
+4. **Compound entry** — short note to append to `.cline/loops/compound.md`.
+5. **Loop status** — closed, or next loop seeded (what remains).
+
+Exit condition: Review recorded, compound updated, loop marked closed.
+
+Guardrails:
+- Be honest about failures — unreviewed failures compound into hidden tech debt.
+- Do not start new work here; remaining work is a new loop.
+- Review is a gate, not a rubber stamp.
+
+Next: cline appends to compound, marks loop closed, seeds next brainstorm or idles.

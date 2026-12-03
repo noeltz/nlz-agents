@@ -1,0 +1,29 @@
+# Skill: plan — Phase 2 (converge + contract)
+
+Purpose: Pick one path, define scope, write an explicit contract with exit conditions.
+
+When cline auto-detects: `.cline/loops/current/plan.md` exists but no verified deliverables.
+
+Input: Brainstorm note.
+
+Output: `.cline/loops/current/plan.md` containing:
+1. **Chosen approach** + why (cites decision frame).
+2. **Goal** — one sentence of what "done" means.
+3. **Scope (in / out)** — explicit boundaries.
+4. **Deliverables** — concrete, verifiable outputs (files, tests, chezmoi state).
+5. **Exit conditions** — observable test per deliverable.
+   - Shell: shellcheck passes, executable bit, runs without error.
+   - Python: pytest passes, mypy/pylint clean, importable.
+   - chezmoi: `chezmoi verify` clean, applies without conflict.
+   - CLI: `--help` works, exit codes correct.
+6. **Rollback** — git branch / revert steps.
+7. **Subagent delegation** — which native subagent owns which deliverable.
+
+Exit condition: Plan has goal, scope, deliverables, exit conditions, rollback. Any agent could execute it without asking more questions.
+
+Guardrails:
+- Small enough to finish in one loop; split big work into multiple loops.
+- Exit conditions must be observable.
+- No cline-specific assumptions; keep portable.
+
+Next: cline auto-detects plan exists → advances to work phase.
