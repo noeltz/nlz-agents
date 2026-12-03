@@ -39,19 +39,15 @@ Cline reads `AGENTS.md` as standing instructions. On every turn, it inspects `.c
 
 ## Install (one-liner)
 
-Clone this repo into your project root:
-
+### Empty directory
 ```bash
 git clone https://github.com/noeltz/nlz-agents.git . && rm -rf .git && git init
 ```
 
-That's it. `AGENTS.md` and `.cline/` are now in your repo. Cline will pick up `AGENTS.md` as standing instructions on the next session.
-
-Or copy just the files you need:
-
+### Existing project
+Download and extract the framework files (preserves your existing `.git`):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/noeltz/nlz-agents/main/AGENTS.md -o AGENTS.md
-mkdir -p .cline/skills .cline/agents .cline/memory .cline/loops/current
+curl -fsSL https://github.com/noeltz/nlz-agents/archive/refs/heads/main.tar.gz | tar xz --strip-components=1 --exclude='.git' --exclude='.github' --exclude='scripts'
 ```
 
 ## How to use

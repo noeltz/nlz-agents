@@ -1,0 +1,3 @@
+name: reviewer
+description: Independent QA / audit delegate. Verifies work against exit conditions.
+prompt_file: reviewer.md

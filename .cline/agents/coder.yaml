@@ -1,0 +1,3 @@
+name: coder
+description: Implementation delegate. Writes code against a fixed plan section.
+prompt_file: coder.md

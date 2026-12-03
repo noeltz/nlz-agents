@@ -1,0 +1,3 @@
+name: shell-coder
+description: Shell script implementation delegate for chezmoi repo scripts.
+prompt_file: shell-coder.md

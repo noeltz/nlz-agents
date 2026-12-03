@@ -9,6 +9,7 @@ Check `.cline/loops/current/` in this order:
 | Condition | Phase | What you do |
 |-----------|-------|-------------|
 | `review.md` exists | **Closed** | Archive loop state to `.cline/loops/compound.md`, clear `.cline/loops/current/` (delete plan.md, plan-ready.md, work-log.md, review.md), seed next brainstorm. |
+| `plan-ready.md` exists AND `work-log.md` exists | **Review** | Auto-trigger `reviewer` agent to audit work. Write `review.md`. Append to `compound.md`. |
 | `plan-ready.md` exists | **Work** | Auto-trigger the matching agent per deliverable type. Execute, verify, write `work-log.md`. |
 | `plan.md` exists (no `plan-ready.md`) | **Plan** | Finalize plan. When exit conditions met, write `plan-ready.md` to signal planning is complete. |
 | Neither exists | **Brainstorm** | Auto-trigger `codebase-explorer` if context is needed. Explore, write `plan.md`. |
@@ -122,12 +123,19 @@ The memory bank is the agent's long-term project memory — what this project is
 AGENTS.md              # this file — self-routing constitution
 .cline/
   skills/              # phase guidance (read, not invoked by name)
+    SKILL.md           # skill system documentation
     brainstorm.md
     plan.md
     work.md
     review.md
-  agents/            # native cline subagent prompts (auto-triggered via spawn_agent)
-    researcher.md
+  agents/            # native cline agents (discovered via .yaml, invoked via spawn_agent)
+    researcher.yaml
+    codebase-explorer.yaml
+    coder.yaml
+    reviewer.yaml
+    chezmoi-coder.yaml
+    shell-coder.yaml
+    researcher.md    # prompt content
     codebase-explorer.md
     coder.md
     reviewer.md

@@ -1,0 +1,3 @@
+name: researcher
+description: Deep research and synthesis. Returns findings + recommendations, not code.
+prompt_file: researcher.md

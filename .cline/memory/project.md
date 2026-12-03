@@ -18,7 +18,6 @@
 ## Completed Tasks
 
 - [x] <task: description> *(Completed: <date>)*
-- [x] Add `scripts/bootstrap.sh` — installs chezmoi and applies dotfiles *(Completed: 2026-12-03)*
 
 ## How This Is Updated
 

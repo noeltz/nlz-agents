@@ -1,0 +1,3 @@
+name: codebase-explorer
+description: Read-only codebase exploration and mapping (opencode-style integrated subagent).
+prompt_file: codebase-explorer.md
