@@ -64,6 +64,7 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 Delegate bounded work to cline native subagents. Each returns a summary; you stay in the loop:
 
 - `.cline/subagents/researcher.md` — deep research, returns brief.
+- `.cline/subagents/codebase-explorer.md` — read-only codebase exploration and mapping (opencode-style integrated subagent).
 - `.cline/subagents/coder.md` — implementation against a plan section.
 - `.cline/subagents/reviewer.md` — independent QA against exit conditions.
 - `.cline/subagents/chezmoi-coder.md` — chezmoi template / dotfile / install-script changes.
@@ -90,6 +91,7 @@ AGENTS.md              # this file — self-routing constitution
     review.md
   subagents/           # native cline subagent prompts
     researcher.md
+    codebase-explorer.md
     coder.md
     reviewer.md
     chezmoi-coder.md
