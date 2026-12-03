@@ -70,7 +70,8 @@ Phase exit conditions (generic — adapt to the specific deliverable):
 - `reviewer` subagent auto-triggered to audit each exit condition: pass/fail + evidence.
 - Quality: readable, portable, universal (no cline-specific lock-in).
 - Lessons learned recorded.
-- Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md`.
+- **Memory bank auto-update:** `compound.md` entry feeds into `.cline/memory/` files (project.md, architecture.md, decisions.md, session.md).
+- Result: `.cline/loops/current/review.md` written + entry appended to `.cline/loops/compound.md` + memory bank updated.
 
 ## Native subagents (cline `task` tool — auto-triggered)
 
@@ -82,6 +83,24 @@ Subagents are invoked automatically by cline during their phase, never by explic
 - `.cline/subagents/reviewer.md` — independent QA against exit conditions.
 - `.cline/subagents/chezmoi-coder.md` — chezmoi template / dotfile / install-script changes.
 - `.cline/subagents/shell-coder.md` — shell script changes.
+
+## Memory Bank (auto-updated, hidden)
+
+The memory bank is the agent's long-term project memory — what this project is about, its architecture, and decisions made. It lives in `.cline/memory/` (hidden, no repo clutter) and is auto-updated at the end of each loop's Review phase from `compound.md`.
+
+| File | Purpose |
+|------|---------|
+| `.cline/memory/project.md` | Project overview, goal, status, active/completed tasks |
+| `.cline/memory/architecture.md` | Architecture decisions, key components, dependencies, code structure |
+| `.cline/memory/decisions.md` | Decision log in ADR-style format (Status, Context, Decision, Rationale, Alternatives, Consequences) |
+| `.cline/memory/session.md` | Current session focus, model used, key decisions, code changes, next steps, open questions |
+
+**Auto-update rule:** During Review phase, `compound.md` learnings are fed into the memory bank:
+- Goal → `project.md` (Completed Tasks)
+- Approach → `architecture.md` (Code Structure / Architecture Decisions)
+- What worked / What to avoid → `decisions.md` (ADR entries)
+- Reusable pattern → `session.md` (Insights / Patterns to Reuse)
+- Full summary → `session.md` (Next Steps / Open Questions)
 
 ## Rules
 
@@ -103,15 +122,20 @@ AGENTS.md              # this file — self-routing constitution
     plan.md
     work.md
     review.md
-  subagents/           # native cline subagent prompts
+  subagents/           # native cline subagent prompts (auto-triggered)
     researcher.md
     codebase-explorer.md
     coder.md
     reviewer.md
     chezmoi-coder.md
     shell-coder.md
+  memory/              # project memory bank (auto-updated, hidden)
+    project.md         # overview, goal, status, tasks
+    architecture.md    # decisions, components, structure
+    decisions.md       # ADR-style decision log
+    session.md         # session focus, next steps, open questions
   loops/
-    compound.md        # cross-session memory (hidden)
+    compound.md        # cross-session memory (hidden) — feeds into memory bank
     current/           # active loop state (hidden): plan.md, work-log.md, review.md
 ```
 

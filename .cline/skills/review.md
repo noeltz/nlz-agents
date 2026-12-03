@@ -13,7 +13,8 @@ Output: `.cline/loops/current/review.md` containing:
 2. **Quality check** — readable, portable, universal (no cline lock-in).
 3. **Lessons learned** — what went well, what to avoid.
 4. **Compound entry** — short note to append to `.cline/loops/compound.md`.
-5. **Loop status** — closed, or next loop seeded (what remains).
+5. **Memory bank update** — feed `compound.md` entry into `.cline/memory/` files (project.md, architecture.md, decisions.md, session.md).
+6. **Loop status** — closed, or next loop seeded (what remains).
 
 Exit condition: Review recorded, compound updated, loop marked closed.
 
@@ -22,4 +23,4 @@ Guardrails:
 - Do not start new work here; remaining work is a new loop.
 - Review is a gate, not a rubber stamp.
 
-Next: cline appends to compound, marks loop closed, auto-advances to next brainstorm or idles.
+Next: cline appends to compound, updates memory bank, marks loop closed, auto-advances to next brainstorm or idles.
